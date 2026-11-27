@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Yongxin Xiao is a UX designer and researcher based in Bristol." />
+    <title>Yongxin Xiao — UX Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .journey-step.interface p, .journey-step.interface strong { color: #fff; }
+      .journey-step.interface p { font-weight: 500; }
+      .case-dialog { width:min(1040px,calc(100vw - 36px)); max-height:min(780px,calc(100vh - 36px)); padding:0; border:0; background:var(--paper); color:var(--ink); box-shadow:0 24px 80px rgba(0,0,0,.35); }
+      .case-dialog::backdrop { background:rgba(21,21,21,.72); backdrop-filter:blur(6px); }
+      .case-layout { display:grid; grid-template-columns:1.06fr .94fr; min-height:560px; }.case-layout>img { width:100%; height:100%; min-height:400px; object-fit:cover; background:#e4e4e0; }.case-layout>div { padding:clamp(42px,6vw,82px) clamp(28px,5vw,67px); align-self:center; }
+      .case-layout h2 { margin:14px 0 18px; font-family:Archivo,sans-serif; font-size:clamp(42px,5vw,72px); line-height:.91; letter-spacing:-.065em; }.case-lead { max-width:440px; font-size:18px; line-height:1.48; }
+      .case-layout dl { margin:38px 0 0; border-top:1px solid var(--line); }.case-layout dl>div { display:grid; grid-template-columns:90px 1fr; gap:20px; padding:13px 0; border-bottom:1px solid var(--line); }.case-layout dt { font-weight:700; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }.case-layout dd { margin:0; color:var(--muted); line-height:1.4; }
+      .dialog-close { position:absolute; top:14px; right:14px; z-index:1; width:42px; height:42px; border:0; border-radius:50%; background:var(--ink); color:#fff; font:300 29px/1 Arial,sans-serif; cursor:pointer; }.dialog-close:hover { background:var(--blue); }
+      @media (max-width:760px) { .case-layout { grid-template-columns:1fr; }.case-layout>img { min-height:250px; max-height:320px; }.case-layout>div { padding:38px 26px 46px; }.case-layout h2 { font-size:48px; }.case-layout dl>div { grid-template-columns:74px 1fr; gap:15px; } }
+      .diamond-section { background:#f0eee7; }
+      .diamond-heading { display:grid; grid-template-columns:1.18fr .82fr; gap:8vw; align-items:end; }
+      .diamond-heading h2 { font-family:Archivo,sans-serif; font-size:clamp(43px,6vw,91px); line-height:.9; letter-spacing:-.07em; margin:25px 0 0; }
+      .diamond-heading h2 em { color:var(--blue); font-weight:350; }
+      .diamond-heading > p:last-child { margin:0 0 5px; max-width:390px; color:var(--muted); line-height:1.5; }
+      .diamond-flow { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,5vw,92px); margin-top:clamp(60px,8vw,115px); }
+      .diamond { position:relative; text-align:center; }.diamond-kicker { display:block; margin-bottom:18px; font-size:11px; letter-spacing:.12em; font-weight:700; color:var(--blue); }
+      .diamond-shape { position:relative; min-height:clamp(330px,34vw,510px); background:linear-gradient(135deg,#fff 0 49.5%,var(--ink) 49.6% 50.35%,#fff 50.45%); clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+      .diamond-shape::before { content:""; position:absolute; inset:2px; background:#f0eee7; clip-path:inherit; }
+      .diamond-shape::after { content:""; position:absolute; left:50%; top:11%; height:78%; width:1px; background:var(--line); }
+      .phase { position:absolute; width:39%; z-index:1; text-align:left; }.phase-left { left:11%; top:40%; }.phase-right { right:8%; top:40%; text-align:right; }
+      .phase b { display:block; font-size:10px; letter-spacing:.1em; color:var(--blue); }.phase h3 { font-family:Archivo,sans-serif; font-size:clamp(19px,2.25vw,31px); line-height:.97; letter-spacing:-.055em; margin:10px 0; }.phase p { font-size:12px; line-height:1.35; color:var(--muted); margin:0; }
+      .diamond-center { position:absolute; z-index:1; left:50%; top:50%; transform:translate(-50%,-50%); background:var(--ink); color:white; border-radius:999px; padding:10px 13px; font-size:11px; font-weight:700; white-space:nowrap; }
+      .diamond-caption { margin:18px auto 0; max-width:300px; color:var(--muted); font-size:13px; line-height:1.45; }
+      @media (max-width:760px) { .diamond-heading,.diamond-flow { grid-template-columns:1fr; gap:26px; }.diamond-flow { gap:50px; }.diamond-shape { min-height:380px; }.phase h3 { font-size:25px; }.phase-left { left:12%; }.phase-right { right:10%; }.diamond-heading > p:last-child { font-size:16px; }.diamond-section .journey-outcome { gap:18px; } }
+    </style>
+    <style>
+      .journey-heading { grid-template-columns:1.05fr .95fr; gap:6vw; align-items:stretch; }
+      .journey-intro { display:flex; min-height:clamp(420px,42vw,620px); flex-direction:column; justify-content:space-between; padding:2px 0 8px; }
+      .double-diamond { position:relative; width:min(100%,650px); color:var(--ink); margin:20px 0 2px; }.double-diamond svg { display:block; width:100%; height:auto; }.diamond-label { position:absolute; z-index:1; padding:7px 10px; background:rgba(246,245,240,.62); }.diamond-label span { font-family:Archivo,sans-serif; font-size:clamp(18px,2vw,29px); line-height:1; font-weight:600; letter-spacing:-.05em; }.diamond-label.discover { left:0; top:50%; transform:translate(0,14px); }.diamond-label.define { left:31%; top:17%; transform:translate(-50%,-50%); }.diamond-label.develop { left:62%; bottom:8%; transform:translate(-50%,50%); }.diamond-label.deliver { right:0; top:50%; transform:translate(0,14px); text-align:right; }
+      .journey-mini { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; max-width:510px; background:var(--line); border:1px solid var(--line); }
+      .journey-mini div { min-height:116px; padding:17px; background:var(--paper); display:flex; flex-direction:column; justify-content:space-between; }
+      .journey-mini b { color:var(--blue); font-size:11px; letter-spacing:.1em; }.journey-mini span { font-family:Archivo,sans-serif; font-size:25px; font-weight:600; letter-spacing:-.05em; }.journey-mini small { color:var(--muted); font-size:12px; }
+      .journey-copy { align-self:end; }.journey-copy p { max-width:410px; margin:clamp(35px,5vw,70px) 0 0; color:var(--muted); font-size:18px; line-height:1.5; }
+      .project-meta { display:flex; align-items:center; gap:12px; margin-bottom:11px; }.project-meta b { display:grid; place-items:center; width:30px; height:30px; border:1px solid currentColor; border-radius:50%; color:var(--lime); font-size:10px; letter-spacing:.03em; }.project-meta span { color:var(--lime); font-size:10px; letter-spacing:.1em; font-weight:700; }.project-detail > span { display:none; }
+      .projects { padding-top:0; gap:clamp(52px,6vw,88px) 3.4vw; }.project { padding-top:0; border:0; display:block; }.project-featured { grid-column:span 1; grid-template-columns:unset; }.project-featured .project-detail,.project-detail { display:block; padding-top:17px; min-height:205px; }.project-media,.project:not(.project-featured) .project-media,.project-featured .project-media { aspect-ratio:1.38; background:#333; }.project h3,.project-featured h3 { max-width:540px; margin:10px 0 13px; font-size:clamp(35px,3.4vw,57px); }.project p { max-width:370px; font-size:15px; line-height:1.5; }.project b { margin-top:26px; padding:0; border:0; width:auto; }.project:hover .project-detail { transform:none; }.project-detail { transition:none; }
+      .project .project-meta { min-height:32px; margin:0 0 12px; align-items:center; }.project .project-meta b { flex:0 0 30px; width:30px; height:30px; margin:0; padding:0; border:1px solid var(--blue); line-height:1; }.project .project-meta span { display:flex; align-items:center; min-height:30px; line-height:1.2; }
+      .section-heading { grid-template-columns:minmax(0,1.2fr) minmax(280px,.55fr); column-gap:clamp(45px,8vw,160px); row-gap:24px; }.section-heading .eyebrow { grid-column:1; grid-row:1; }.section-heading h2 { grid-column:1; grid-row:2; margin:0; max-width:800px; font-size:clamp(48px,5.8vw,88px); }.section-heading .section-note { grid-column:2; grid-row:2; align-self:end; margin:0 0 5px; max-width:340px; font-size:16px; line-height:1.5; }
+      @media (max-width:760px) { .journey-heading { grid-template-columns:1fr; }.journey-intro { min-height:0; gap:32px; }.double-diamond { width:100%; }.diamond-label span { font-size:17px; }.diamond-label small { font-size:10px; }.journey-copy p { margin-top:28px; font-size:16px; }.section-heading { grid-template-columns:1fr; gap:18px; }.section-heading .eyebrow,.section-heading h2,.section-heading .section-note { grid-column:1; }.section-heading .eyebrow { grid-row:1; }.section-heading h2 { grid-row:2; font-size:clamp(44px,12vw,62px); }.section-heading .section-note { grid-row:3; margin:0; }.projects { padding-top:0; gap:58px; }.project-featured { grid-template-columns:1fr; }.project-featured .project-detail,.project-detail { padding-top:18px; min-height:0; }.project h3,.project-featured h3 { font-size:44px; }.project p { font-size:15px; } }
+    </style>
+    <style>
+      :root { --paper:#fbfaf6; --ink:#252522; --line:#dfddd5; --blue:#5f7fc5; --lime:#bfd157; --aqua:#62c6be; --coral:#e87b74; --sun:#e5bd4b; --muted:#696964; }
+      body { background:var(--paper); }.site-header { background:rgba(251,250,246,.9); border-bottom-color:var(--line); }.brand .dot { color:var(--coral); }.language .active { background:var(--blue); }
+      .hero { position:relative; overflow:hidden; border-bottom-color:var(--line); background:radial-gradient(circle at 88% 18%,rgba(98,198,190,.15) 0 72px,transparent 73px),radial-gradient(circle at 76% 71%,rgba(232,123,116,.12) 0 115px,transparent 116px); }.hero::after { content:""; position:absolute; right:7vw; bottom:8vw; width:16px; height:16px; border-radius:50%; background:var(--sun); box-shadow:-78px -32px 0 6px var(--aqua),-20px 62px 0 2px var(--coral); }.hero-grid,.capabilities { position:relative; z-index:1; }.hero em,.journey h2 em { color:var(--blue); }.capabilities li { background:rgba(255,255,255,.55); border-color:rgba(37,37,34,.16); }
+      .journey { background:#eef5ef; }.work { background:var(--paper); color:var(--ink); }.work .section-heading .eyebrow { color:var(--coral); }.work .section-note,.project p { color:var(--muted); }.project-meta b { color:var(--blue); border-color:var(--blue); background:#fff; }.project-meta span { color:var(--blue); }.project b { color:var(--ink); }.project b i { color:var(--coral); }.project-media { border-radius:18px; box-shadow:0 16px 30px rgba(37,37,34,.09); }.project-media img { transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .3s ease; }.project:hover .project-media img { filter:saturate(1.08); }.about { background:#f8f5ed; border-bottom-color:var(--line); }.contact { background:var(--aqua); color:var(--ink); }.contact .eyebrow,.contact em,.contact-links span { color:var(--coral); }.contact-links a { border-bottom-color:rgba(37,37,34,.55); }.contact h2 { letter-spacing:-.075em; }.contact::before { content:""; display:block; width:68px; height:68px; border-radius:50%; background:var(--sun); box-shadow:106px 36px 0 -13px var(--coral),192px -5px 0 -22px var(--blue); margin-bottom:auto; } footer { background:var(--aqua); color:rgba(37,37,34,.72); border-top-color:rgba(37,37,34,.28); }
+    </style>
+    <style>
+      :root { --paper:#f5f5f7; --ink:#1d1d1f; --line:#d2d2d7; --blue:#0071e3; --lime:#0071e3; --aqua:#f5f5f7; --coral:#0071e3; --sun:#0071e3; --muted:#6e6e73; }
+      body { background-color:var(--paper); background-image:linear-gradient(rgba(29,29,31,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(29,29,31,.035) 1px,transparent 1px); background-size:72px 72px; }
+      .site-header { background:rgba(245,245,247,.94); border-bottom:1px solid var(--line); }.brand .dot { color:var(--blue); }.language .active { background:var(--ink); color:#fff; }
+      .hero { background:var(--paper); }.hero::after { display:none; }.hero h1,.work h2,.about h2,.contact h2 { letter-spacing:-.07em; }.hero em,.journey h2 em { color:var(--blue); }.capabilities li { background:transparent; border-color:var(--line); border-radius:4px; }
+      .journey { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }.double-diamond { color:var(--ink); }.double-diamond svg path:first-child { stroke-width:1.35; }.diamond-label { background:rgba(245,245,247,.86); }.journey-copy p { color:var(--muted); }
+      .work { background:var(--paper); color:var(--ink); }.work .section-heading .eyebrow,.project-meta span,.project-meta b { color:var(--blue); }.project-meta b { border-color:var(--blue); background:#fff; }.project-media { border-radius:8px; border:1px solid var(--line); box-shadow:none; }.project:hover .project-media { border-color:var(--ink); }.project p,.work .section-note { color:var(--muted); }.project b { color:var(--blue); }.project b i { color:var(--blue); }
+      .about { background:#fff; border-color:var(--line); }.profile { border-top-color:var(--ink); }.profile>div { border-bottom-color:var(--line); }.contact { background:var(--ink); color:#f5f5f7; }.contact .eyebrow,.contact em,.contact-links span { color:#8ab4f8; }.contact::before { display:none; }.contact-links a { border-bottom-color:rgba(245,245,247,.55); } footer { background:var(--ink); color:rgba(245,245,247,.64); border-top-color:rgba(245,245,247,.22); }
+      .section-heading,.about-grid,.hero-grid { position:relative; }.section-heading::before,.about-grid::before { content:""; position:absolute; top:-26px; left:0; right:0; height:1px; background:var(--line); }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#work">Skip to selected work</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Yongxin Xiao home">Yongxin<br />Xiao<span class="dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#journey">Journey</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="language" aria-label="Language selection">
+        <a class="active" href="#" data-language="en" aria-current="page">EN</a>
+        <span aria-hidden="true">/</span>
+        <a href="#" data-language="zh">中文</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">UX DESIGNER &amp; RESEARCHER <span>·</span> BRISTOL, UK</p>
+        <div class="hero-grid">
+          <h1 id="hero-title">I design products people <em>trust</em>, grounded in how they actually behave.</h1>
+          <div class="intro">
+            <p>I'm Yongxin (Cindy), a recent MA UX Design &amp; Innovation graduate from the University of Bristol. I work across research, service design and interface design to turn complex problems into clear, testable products.</p>
+            <a class="text-link" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <ul class="capabilities" aria-label="Capabilities">
+          <li>User research</li><li>Interaction design</li><li>Service design</li>
+          <li>Information architecture</li><li>Usability testing</li><li>Human–AI co-creation</li>
+        </ul>
+      </section>
+
+      <section class="journey" id="journey" aria-labelledby="journey-title">
+        <div class="journey-heading"><div class="journey-intro"><p class="eyebrow">01 / UX IN PRACTICE</p><div class="double-diamond" aria-label="Double Diamond design process"><svg viewBox="0 0 640 350" role="img" aria-hidden="true"><path d="M20 175 165 28 310 175 165 322Z M310 175 475 28 620 175 475 322Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 175H620M165 28V322M475 28V322" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="1"/><circle cx="20" cy="175" r="8" fill="currentColor"/><circle cx="310" cy="175" r="8" fill="#1857dc"/><circle cx="620" cy="175" r="8" fill="currentColor"/></svg><div class="diamond-label discover"><span>Discover</span></div><div class="diamond-label define"><span>Define</span></div><div class="diamond-label develop"><span>Develop</span></div><div class="diamond-label deliver"><span>Deliver</span></div></div></div><div class="journey-copy"><h2 id="journey-title">Research the signal.<br /><em>Shape the system.</em><br />Make it real.</h2><p>My work spans the full UX loop—from understanding people and framing the opportunity, to shaping products and bringing interfaces to life.</p></div></div>
+        <ol class="journey-map">
+          <li class="journey-step research"><div class="step-no">01</div><div class="step-content"><span class="step-type">DOING THE RIGHT THINGS</span><h3>Qualitative research</h3><p>I turn interviews, observations and behaviours into a point of view teams can act on.</p><strong>Ipsos</strong></div><span class="orbit orbit-one" aria-hidden="true"></span><span class="orbit orbit-two" aria-hidden="true"></span></li>
+          <li class="journey-step product"><div class="step-no">02</div><div class="step-content"><span class="step-type">FRAME</span><h3>Product thinking</h3><p>I balance user needs, business context and technical realities to define what is worth building.</p><strong>Apple · Product Management</strong></div><span class="product-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span></li>
+          <li class="journey-step interface"><div class="step-no">03</div><div class="step-content"><span class="step-type">DOING THINGS RIGHT</span><h3>Visual &amp; UI design</h3><p>I use hierarchy, systems and detail to make useful products feel clear, distinctive and ready to use.</p><strong>CIFTIS project · Visual / UI Design</strong></div><span class="interface-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li class="journey-step consult"><div class="step-no">04</div><div class="step-content"><span class="step-type">TEST &amp; EVOLVE</span><h3>UX/UI consulting</h3><p>I collaborate with UK clients to test assumptions, align stakeholders and move concepts into considered experiences.</p><strong>UK client projects · Future plc · SBW agency</strong></div><span class="consult-loop" aria-hidden="true">↺</span></li>
+        </ol><p class="journey-outcome"><span>THE OUTCOME</span> A practice that connects evidence, decisions and craft—so every interface has a reason to exist.</p>
+      </section>
+
+      <section class="work" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+        <p class="eyebrow">02 / SELECTED WORK</p>
+          <h2 id="work-title">Built around questions<br />worth solving.</h2>
+          <p class="section-note">Four projects across fintech, accessible learning, AI tools and sustainable food systems.</p>
+        </div>
+
+        <div class="projects">
+          <a class="project project-featured wise" href="wise.html">
+            <div class="project-media"><img src="https://yongxincindy.netlify.app/assets/img/wise-05.jpg" alt="Wise Young Explorer card app prototype screens" /></div>
+            <div class="project-detail"><div class="project-meta"><b>01</b><span>D&amp;AD NEW BLOOD · FINTECH</span></div><h3>Wise Young Explorer</h3><p>A travel budget teens and parents both trust.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
+          </a>
+          <a class="project livescience" href="livescience.html">
+            <div class="project-media"><img src="https://yongxincindy.netlify.app/assets/img/livescience-16.jpg" alt="Redesigned LiveScience website on laptops" /></div>
+            <div class="project-detail"><div class="project-meta"><b>02</b><span>FUTURE PLC · UX RESEARCH</span></div><h3>LiveScience<br />Mind Mode</h3><p>Designing for STEM students with ADHD.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
+          </a>
+          <a class="project camp" href="camp.html">
+            <div class="project-media"><img src="https://yongxincindy.netlify.app/assets/img/camp-01.jpg" alt="CAMP dashboard shown on a laptop" /></div>
+            <div class="project-detail"><div class="project-meta"><b>03</b><span>SBW AGENCY · AI TOOL</span></div><h3>CAMP—an AI Agent</h3><p>Test campaigns before people tune them out.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
+          </a>
+          <a class="project ocean" href="ocean.html">
+            <div class="project-media"><img src="project-04-beyond-big-five.png" alt="Beyond the Big Five sustainable seafood website and mobile app" /></div>
+            <div class="project-detail"><div class="project-meta"><b>04</b><span>UN OCEAN DECADE · SERVICE DESIGN</span></div><h3>B2B Design Consulting</h3><p>Nudging UK families toward sustainable seafood.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <p class="eyebrow">03 / ABOUT</p>
+        <div class="about-grid">
+          <div><h2 id="about-title">Communication background, systems thinking, pixel-level care.</h2></div>
+          <div class="about-copy">
+            <p>I started in media arts and design, where I learned to tell stories visually, and moved into UX because I wanted to design what happens after people pay attention. A minor in applied psychology still shapes how I read research: I look for the behaviour behind what people say.</p>
+            <p>I enjoy messy briefs. On client projects I have co-facilitated teams, led usability critiques and pushed for pivots when the evidence pointed elsewhere.</p>
+          </div>
+        </div>
+        <dl class="profile">
+          <div><dt>Education</dt><dd>MA User Experience Design &amp; Innovation, University of Bristol · 2026<br />BA (Hons) Communication, Media Arts &amp; Design, BNU-HKBU United International College</dd></div>
+          <div><dt>Experience</dt><dd>Product Manager Intern, Apple Beijing · 2024<br />Visual Effects Intern, Beijing Xuege Media · 2023<br />Chair, MAD Graduation Show 2025</dd></div>
+          <div><dt>Tools</dt><dd>Figma, Miro, Lovable, Adobe CC, Claude Code, ChatGPT, Gemini, Perplexity</dd></div>
+          <div><dt>Languages</dt><dd>Mandarin (native)<br />English (fluent, IELTS 7.0)<br />Spanish</dd></div>
+        </dl>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <p class="eyebrow">04 / CONTACT</p>
+        <h2 id="contact-title">Let’s make<br /><em>something useful.</em></h2>
+        <div class="contact-links"><a href="mailto:xdtcindy@outlook.com">xdtcindy@outlook.com <span aria-hidden="true">↗</span></a><a href="https://www.linkedin.com/in/yongxin-x-a5623b332" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+      </section>
+    </main>
+    <dialog class="case-dialog" id="case-wise" aria-labelledby="wise-title"><button class="dialog-close" type="button" data-close aria-label="Close case study">×</button><div class="case-layout"><img src="https://yongxincindy.netlify.app/assets/img/wise-05.jpg" alt="Wise Young Explorer prototype screens" /><div><p class="eyebrow">01 / D&amp;AD NEW BLOOD · FINTECH</p><h2 id="wise-title">Wise Young Explorer</h2><p class="case-lead">A shared travel budget that helps teens build money confidence while giving parents peace of mind.</p><dl><div><dt>Role</dt><dd>UX/UI lead</dd></div><div><dt>Focus</dt><dd>Shared budgeting, trust and financial confidence</dd></div><div><dt>Outcome</dt><dd>A card and app concept designed around transparent decision making for families.</dd></div></dl></div></div></dialog>
+    <dialog class="case-dialog" id="case-livescience" aria-labelledby="livescience-title"><button class="dialog-close" type="button" data-close aria-label="Close case study">×</button><div class="case-layout"><img src="https://yongxincindy.netlify.app/assets/img/livescience-16.jpg" alt="LiveScience Mind Mode website redesign" /><div><p class="eyebrow">02 / FUTURE PLC · UX RESEARCH</p><h2 id="livescience-title">LiveScience Mind Mode</h2><p class="case-lead">An accessible learning mode that helps a science publisher support STEM students with ADHD.</p><dl><div><dt>Role</dt><dd>UX research and interface design</dd></div><div><dt>Focus</dt><dd>Accessible reading, study habits and sustainable revenue</dd></div><div><dt>Outcome</dt><dd>A focused product direction beyond advertising-led consumption.</dd></div></dl></div></div></dialog>
+    <dialog class="case-dialog" id="case-camp" aria-labelledby="camp-title"><button class="dialog-close" type="button" data-close aria-label="Close case study">×</button><div class="case-layout"><img src="https://yongxincindy.netlify.app/assets/img/camp-01.jpg" alt="CAMP AI Agent dashboard" /><div><p class="eyebrow">03 / SBW AGENCY · AI TOOL</p><h2 id="camp-title">CAMP—an AI Agent</h2><p class="case-lead">A pre-launch testing agent that helps campaign teams spot engagement risks before launch.</p><dl><div><dt>Role</dt><dd>UX/UI design</dd></div><div><dt>Focus</dt><dd>Decision support, campaign feedback and clear risk signals</dd></div><div><dt>Outcome</dt><dd>An evidence-based workspace for shaping campaigns people engage with.</dd></div></dl></div></div></dialog>
+    <dialog class="case-dialog" id="case-ocean" aria-labelledby="ocean-title"><button class="dialog-close" type="button" data-close aria-label="Close case study">×</button><div class="case-layout"><img src="project-04-beyond-big-five.png" alt="Beyond the Big Five website and mobile app" /><div><p class="eyebrow">04 / UN OCEAN DECADE · SERVICE DESIGN</p><h2 id="ocean-title">B2B Design Consulting</h2><p class="case-lead">A service concept helping retailers and recipe creators make sustainable seafood the easy choice.</p><dl><div><dt>Role</dt><dd>Service design and UI design</dd></div><div><dt>Focus</dt><dd>Supplier ecosystems, choice architecture and behaviour change</dd></div><div><dt>Outcome</dt><dd>A B2B middleware concept that broadens demand beyond five overfished species.</dd></div></dl></div></div></dialog>
+    <footer><span>© 2026 Yongxin Xiao</span><span>Designed with care in Bristol</span></footer>
+    <script>
+      (() => {
+        const englishMarkup = document.body.innerHTML;
+        const chineseCopy = [
+          ['UX DESIGNER &amp; RESEARCHER · BRISTOL, UK','UX 设计师与研究员 · 英国布里斯托'],['Work','作品'],['About','关于'],['Contact','联系'],
+          ['I design products people <em>trust</em>, grounded in how they actually behave.','我设计值得人们<em>信任</em>的产品，建立在对真实行为的理解上。'],["I'm Yongxin (Cindy), a recent MA UX Design &amp; Innovation graduate from the University of Bristol. I work across research, service design and interface design to turn complex problems into clear, testable products.",'我是 Yongxin（Cindy），拥有布里斯托大学 UX Design &amp; Innovation 硕士学位。我从事用户研究、服务设计和界面设计，把复杂问题转化为清晰、可验证的产品体验。'],['Explore selected work','查看精选项目'],['User research','用户研究'],['Interaction design','交互设计'],['Service design','服务设计'],['Information architecture','信息架构'],['Usability testing','可用性测试'],['Human–AI co-creation','人机共创'],
+          ['SELECTED WORK','精选作品'],['Built around questions<br />worth solving.','围绕值得解决的<br />问题展开设计。'],['Four projects across fintech, accessible learning, AI tools and sustainable food systems.','四个跨越金融科技、无障碍学习、AI 工具与可持续食物系统的项目。'],['View case study','查看案例'],['B2B Design Consulting','B2B 设计咨询'],['Nudging UK families toward sustainable seafood.','引导英国家庭选择可持续海鲜。'],['ABOUT','关于我'],['Communication background, systems thinking, pixel-level care.','传播背景、系统思维和像素级的细致。'],['CONTACT','联系'],['Let’s make<br /><em>something useful.</em>','一起做些<br /><em>真正有用的事。'],['Designed with care in Bristol','在布里斯托用心设计'],['DOING THE RIGHT THINGS','做正确的事'],['DOING THINGS RIGHT','把事情做对'],['Qualitative research','定性研究'],['Visual &amp; UI design','视觉与 UI 设计'],['Product thinking','产品思维'],['UX/UI consulting','UX/UI 设计咨询'],
+          ['Skip to selected work','跳至精选项目'],['Main navigation','主导航'],['Language selection','选择语言'],['UX DESIGNER &amp; RESEARCHER','UX 设计师与研究员'],['BRISTOL, UK','英国布里斯托'],['01 / UX IN PRACTICE','01 / UX 全流程'],['Research the signal.<br /><em>Shape the system.</em><br />Make it real.','洞察信号。<br /><em>构建系统。</em><br />落地体验。'],['My work spans the full UX loop—from understanding people and framing the opportunity, to shaping products and bringing interfaces to life.','我的工作覆盖 UX 全流程：从理解用户、定义机会，到产品策略和界面落地。'],['I turn interviews, observations and behaviours into a point of view teams can act on.','把访谈、观察和行为洞察，转化为团队可以据此行动的清晰方向。'],['FRAME','定义'],['I balance user needs, business context and technical realities to define what is worth building.','平衡用户需求、商业语境与技术现实，明确真正值得打造的产品。'],['Apple · Product Management','Apple · 产品管理'],['I use hierarchy, systems and detail to make useful products feel clear, distinctive and ready to use.','用信息层级、设计系统和细节，让有用的产品清晰、独特且易于使用。'],['CIFTIS project · Visual / UI Design','服贸会项目 · 视觉 / UI 设计'],['TEST &amp; EVOLVE','测试与迭代'],['I collaborate with UK clients to test assumptions, align stakeholders and move concepts into considered experiences.','与英国客户合作，验证假设、协调不同利益相关者，并将想法推进为成熟体验。'],['UK client projects · Future plc · SBW agency','英国客户项目 · Future plc · SBW agency'],['THE OUTCOME','最终成果'],['A practice that connects evidence, decisions and craft—so every interface has a reason to exist.','让证据、决策和设计表达相互连接，确保每个界面都有存在的理由。'],
+          ['D&amp;AD NEW BLOOD · FINTECH','D&amp;AD 新血奖 · 金融科技'],['A travel budget teens and parents both trust.','让青少年与父母都安心的旅行预算体验。'],['FUTURE PLC · UX RESEARCH','FUTURE PLC · UX 研究'],['Designing for STEM students with ADHD.','为患 ADHD 的 STEM 学生设计学习模式。'],['SBW AGENCY · AI TOOL','SBW AGENCY · AI 工具'],['Test campaigns before people tune them out.','在受众失去兴趣前测试营销活动。'],['UN OCEAN DECADE · SERVICE DESIGN','联合国海洋十年 · 服务设计'],
+          ['I started in media arts and design, where I learned to tell stories visually, and moved into UX because I wanted to design what happens after people pay attention. A minor in applied psychology still shapes how I read research: I look for the behaviour behind what people say.','我从媒体艺术与设计出发，学习用视觉讲故事；转向 UX 后，我开始设计人们关注之后真正发生的事。应用心理学辅修塑造了我的研究方式：我会寻找话语背后的行为。'],['I enjoy messy briefs. On client projects I have co-facilitated teams, led usability critiques and pushed for pivots when the evidence pointed elsewhere.','我喜欢处理模糊而复杂的课题。在客户项目中，我共同推动团队工作坊、主导可用性评审，并在证据指向新方向时推动转向。'],['Education','教育背景'],['Experience','经历'],['Tools','工具'],['Languages','语言'],['MA User Experience Design &amp; Innovation, University of Bristol · 2026','UX Design &amp; Innovation 硕士，布里斯托大学 · 2026'],['BA (Hons) Communication, Media Arts &amp; Design, BNU-HKBU United International College','传播、媒体艺术与设计学士，北师港浸大'],['Product Manager Intern, Apple Beijing · 2024','产品经理实习生，Apple 北京 · 2024'],['Visual Effects Intern, Beijing Xuege Media · 2023','视觉特效实习生，北京雪歌传媒 · 2023'],['Chair, MAD Graduation Show 2025','MAD 毕业展主席 · 2025'],['Mandarin (native)','中文（母语）'],['English (fluent, IELTS 7.0)','英语（流利，IELTS 7.0）'],['Spanish','西班牙语']
+        ];
+        chineseCopy.push(['一起做些<br /><em>真正有用的事。','一起做些<br /><em>真正有用的事。</em>']);
+        chineseCopy.push(['Listen','倾听'],['Frame','定义'],['Make','实现'],['Test','测试'],['Discover','发现'],['Define','定义'],['Develop','发展'],['Deliver','交付'],['Research','研究'],['Focus','聚焦'],['Explore','探索'],['Research &amp; synthesis','研究与洞察整合'],['Product direction','产品方向'],['Visual &amp; UI design','视觉与 UI 设计'],['Validate &amp; evolve','验证与迭代']);
+        let opener;
+        const bindInteractions = () => {
+          document.querySelectorAll('[data-case]').forEach((trigger) => trigger.addEventListener('click', (event) => {
+            event.preventDefault(); opener = trigger;
+            const dialog = document.getElementById(`case-${trigger.dataset.case}`);
+            if (dialog) { dialog.showModal(); dialog.querySelector('[data-close]').focus(); }
+          }));
+          document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
+          document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('close', () => opener?.focus()));
+          document.querySelectorAll('[data-language]').forEach((trigger) => trigger.addEventListener('click', async (event) => {
+            event.preventDefault();
+            if (trigger.dataset.language === 'en') { document.body.innerHTML = englishMarkup; document.documentElement.lang = 'en'; document.title = 'Yongxin Xiao — UX Designer'; bindInteractions(); return; }
+            let chineseMarkup = englishMarkup;
+            chineseCopy.forEach(([english, chinese]) => { chineseMarkup = chineseMarkup.replaceAll(english, chinese); });
+            chineseMarkup = chineseMarkup.replace(/case\.html\?project=([a-z]+)/g, 'case.html?project=$1&lang=zh');
+            chineseMarkup = chineseMarkup.replaceAll('href="wise.html"', 'href="zh/wise.html"').replaceAll('href="livescience.html"', 'href="zh/livescience.html"').replaceAll('href="camp.html"', 'href="zh/camp.html"').replaceAll('href="ocean.html"', 'href="zh/ocean.html"');
+            chineseMarkup = chineseMarkup.replace('<a class="active" href="#" data-language="en" aria-current="page">EN</a>', '<a href="#" data-language="en">EN</a>').replace('<a href="#" data-language="zh">中文</a>', '<a class="active" href="#" data-language="zh" aria-current="page">中文</a>');
+            document.body.innerHTML = chineseMarkup;
+            document.documentElement.lang = 'zh-CN';
+            document.title = 'Yongxin Xiao — UX 设计师';
+            bindInteractions();
+          }));
+        };
+        bindInteractions();
+      })();
+    </script>
+  </body>
+</html>
