@@ -7,7 +7,7 @@
     <title>Yongxin Xiao — UX Designer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
     <style>
       .journey-step.interface p, .journey-step.interface strong { color: #fff; }
@@ -60,7 +60,7 @@
       body { background-color:var(--paper); background-image:linear-gradient(rgba(29,29,31,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(29,29,31,.035) 1px,transparent 1px); background-size:72px 72px; }
       .site-header { background:rgba(245,245,247,.94); border-bottom:1px solid var(--line); }.brand .dot { color:var(--blue); }.language .active { background:var(--ink); color:#fff; }
       .hero { background:var(--paper); }.hero::after { display:none; }.hero h1,.work h2,.about h2,.contact h2 { letter-spacing:-.07em; }.hero em,.journey h2 em { color:var(--blue); }.capabilities li { background:transparent; border-color:var(--line); border-radius:4px; }
-      .journey { background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }.double-diamond { color:var(--ink); }.double-diamond svg path:first-child { stroke-width:1.35; }.diamond-label { background:rgba(245,245,247,.86); }.journey-copy p { color:var(--muted); }
+      .journey { background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }.double-diamond { color:var(--ink); }.double-diamond svg path:first-child { stroke-width:1.35; }.diamond-label { background:rgba(245,245,247,.86); }.journey-copy p { color:var(--muted); }
       .work { background:var(--paper); color:var(--ink); }.work .section-heading .eyebrow,.project-meta span,.project-meta b { color:var(--blue); }.project-meta b { border-color:var(--blue); background:#fff; }.project-media { border-radius:8px; border:1px solid var(--line); box-shadow:none; }.project:hover .project-media { border-color:var(--ink); }.project p,.work .section-note { color:var(--muted); }.project b { color:var(--blue); }.project b i { color:var(--blue); }
       .about { background:#fff; border-color:var(--line); }.profile { border-top-color:var(--ink); }.profile>div { border-bottom-color:var(--line); }.contact { background:var(--ink); color:#f5f5f7; }.contact .eyebrow,.contact em,.contact-links span { color:#8ab4f8; }.contact::before { display:none; }.contact-links a { border-bottom-color:rgba(245,245,247,.55); } footer { background:var(--ink); color:rgba(245,245,247,.64); border-top-color:rgba(245,245,247,.22); }
       .section-heading,.about-grid,.hero-grid { position:relative; }.section-heading::before,.about-grid::before { content:""; position:absolute; top:-26px; left:0; right:0; height:1px; background:var(--line); }
@@ -85,6 +85,7 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
+        <canvas class="fluid-hero" aria-hidden="true"></canvas>
         <p class="eyebrow">UX DESIGNER &amp; RESEARCHER <span>·</span> BRISTOL, UK</p>
         <div class="hero-grid">
           <h1 id="hero-title">I design products people <em>trust</em>, grounded in how they actually behave.</h1>
@@ -188,9 +189,16 @@
           document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('close', () => opener?.focus()));
           document.querySelectorAll('[data-language]').forEach((trigger) => trigger.addEventListener('click', async (event) => {
             event.preventDefault();
-            if (trigger.dataset.language === 'en') { document.body.innerHTML = englishMarkup; document.documentElement.lang = 'en'; document.title = 'Yongxin Xiao — UX Designer'; bindInteractions(); return; }
+            if (trigger.dataset.language === 'en') { document.body.innerHTML = englishMarkup; document.documentElement.lang = 'en'; document.title = 'Yongxin Xiao — UX Designer'; bindInteractions(); window.dispatchEvent(new Event('fluidhero:refresh')); return; }
             let chineseMarkup = englishMarkup;
             chineseCopy.forEach(([english, chinese]) => { chineseMarkup = chineseMarkup.replaceAll(english, chinese); });
+            chineseMarkup = chineseMarkup
+              .replaceAll('Research the signal.<br><em>Shape the system.</em><br>Make it real.', '读懂信号。<br><em>构建系统。</em><br>落地体验。')
+              .replaceAll('研究 the signal.<br><em>Shape the system.</em><br>实现 it real.', '读懂信号。<br><em>构建系统。</em><br>落地体验。')
+              .replaceAll('Built around questions<br>worth solving.', '围绕值得解决的<br>问题展开设计。')
+              .replaceAll('Let’s make<br><em>something useful.</em>', '一起做些<br><em>真正有用的事。</em>')
+              .replaceAll('UX Design &amp; Innovation 硕士，布里斯托大学 · 2026<br>传播、媒体艺术与设计学士，北师港浸大', 'MA 用户体验设计与创新 University of Bristol · 2026<br>传播、媒体艺术与设计学士，北师港浸大')
+              .replaceAll('MA User 经历 Design &amp; Innovation, University of Bristol · 2026<br>传播、媒体艺术与设计学士，北师港浸大', 'MA 用户体验设计与创新 University of Bristol · 2026<br>传播、媒体艺术与设计学士，北师港浸大');
             chineseMarkup = chineseMarkup.replace(/case\.html\?project=([a-z]+)/g, 'case.html?project=$1&lang=zh');
             chineseMarkup = chineseMarkup.replaceAll('href="wise.html"', 'href="zh/wise.html"').replaceAll('href="livescience.html"', 'href="zh/livescience.html"').replaceAll('href="camp.html"', 'href="zh/camp.html"').replaceAll('href="ocean.html"', 'href="zh/ocean.html"');
             chineseMarkup = chineseMarkup.replace('<a class="active" href="#" data-language="en" aria-current="page">EN</a>', '<a href="#" data-language="en">EN</a>').replace('<a href="#" data-language="zh">中文</a>', '<a class="active" href="#" data-language="zh" aria-current="page">中文</a>');
@@ -198,10 +206,12 @@
             document.documentElement.lang = 'zh-CN';
             document.title = 'Yongxin Xiao — UX 设计师';
             bindInteractions();
+            window.dispatchEvent(new Event('fluidhero:refresh'));
           }));
         };
         bindInteractions();
       })();
     </script>
+    <script src="assets/fluid-hero.js" defer></script>
   </body>
 </html>
