@@ -1,0 +1,29 @@
+:root {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #0071e3;
+  --accent-soft: #e8f1fd;
+  --radius: 8px;
+  --max: 1180px;
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  --serif: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+:root:not([data-theme="light"]), :root[data-theme="dark"] {
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #0071e3;
+  --accent-soft: #e8f1fd;
+}
+body { background-color:var(--bg); color:#1d1d1f; background-image:linear-gradient(rgba(29,29,31,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(29,29,31,.032) 1px,transparent 1px); background-size:72px 72px; }
+.nav { background:rgba(245,245,247,.94); }.logo { letter-spacing:-.04em; }.nav ul a { color:var(--ink); }.lang { border-radius:5px; }.lang a,.lang a[aria-current="true"] { border-radius:3px; }
+.case-hero { padding-block:88px 48px; }.case-hero h1 { font-family:var(--font); font-size:clamp(42px,5.4vw,76px); font-weight:650; line-height:.98; letter-spacing:-.065em; max-width:16ch; }.case-hero .lead { font-size:19px; max-width:60ch; }.back { color:var(--accent); font-weight:600; }
+.facts { gap:0; margin:48px 0; border-color:var(--line); }.facts>div { min-height:96px; padding:0 22px; border-left:1px solid var(--line); }.facts>div:first-child { padding-left:0; border-left:0; }.facts b { color:var(--accent); } figure img { border-radius:var(--radius); box-shadow:none; } figcaption { font-size:13px; }
+.body { max-width:760px; }.body h2 { color:var(--accent); font-size:11px; letter-spacing:.11em; margin:88px 0 14px; }.body h3 { font-family:var(--font); font-weight:650; font-size:clamp(28px,3vw,42px); line-height:1.05; letter-spacing:-.045em; }.body p { font-size:18px; line-height:1.62; }.wide { max-width:var(--max); margin-top:48px; } blockquote { border-left-color:var(--accent); font-family:var(--font); font-size:21px; }.next { border-color:var(--line); }
+footer { background:#1d1d1f; border:0; color:#f5f5f7; } footer h2 { color:#f5f5f7; font-family:var(--font); font-weight:650; letter-spacing:-.05em; } footer .links a { color:#8ab4f8; } footer small { color:rgba(245,245,247,.62); }
+@media (max-width:760px) { .case-hero { padding-block:58px 32px; }.facts { gap:0; }.facts>div { min-height:auto; padding:12px 0; border:0; border-bottom:1px solid var(--line); }.body h2 { margin-top:64px; } }
