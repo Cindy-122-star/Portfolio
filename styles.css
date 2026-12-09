@@ -7,8 +7,9 @@ html[lang="zh-CN"] body { font-family:"Noto Sans SC","PingFang SC","Microsoft Ya
 html[lang="zh-CN"] .hero h1,html[lang="zh-CN"] .journey h2,html[lang="zh-CN"] .work h2,html[lang="zh-CN"] .about h2,html[lang="zh-CN"] .contact h2 { font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif; font-weight:800; letter-spacing:-.055em; }
 html[lang="zh-CN"] .hero em,html[lang="zh-CN"] .journey h2 em,html[lang="zh-CN"] .contact em { font-style:normal; font-weight:800; }
 .hero { isolation:isolate; overflow:hidden; }
-.fluid-hero { position:absolute; inset:0; z-index:0; width:100%; height:100%; pointer-events:none; opacity:.92; mix-blend-mode:multiply; }
-.hero > :not(.fluid-hero) { position:relative; z-index:1; }
+.hero::before { content:""; position:absolute; inset:0; z-index:0; pointer-events:none; background:radial-gradient(circle at 16% 78%,rgba(0,113,227,.075),transparent 29%),radial-gradient(circle at 86% 18%,rgba(87,190,205,.11),transparent 25%),radial-gradient(circle at 73% 84%,rgba(126,155,255,.07),transparent 27%); }
+.fluid-hero { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; opacity:1; }
+.hero > :not(.fluid-hero) { position:relative; z-index:2; }
 @media (prefers-reduced-motion:reduce) { .fluid-hero { display:none; } }
 .skip-link { position:absolute; top:-100px; left:20px; padding:12px; background:var(--ink); color:white; z-index:3; }
 .skip-link:focus { top:20px; }
