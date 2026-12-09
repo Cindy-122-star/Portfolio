@@ -120,15 +120,15 @@
         <div class="projects">
           <a class="project project-featured wise" href="wise.html">
             <div class="project-media"><img src="https://yongxincindy.netlify.app/assets/img/wise-05.jpg" alt="Wise Young Explorer card app prototype screens" /></div>
-            <div class="project-detail"><div class="project-meta"><b>01</b><span>D&amp;AD NEW BLOOD · FINTECH</span></div><h3>Wise Young Explorer</h3><p>A travel budget teens and parents both trust.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
+            <div class="project-detail"><div class="project-meta"><b>01</b><span>D&amp;AD NEW BLOOD · FINTECH</span></div><h3>Fintech App<br />Product Design</h3><p>A travel budget teens and parents both trust.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
           </a>
           <a class="project livescience" href="livescience.html">
             <div class="project-media"><img src="https://yongxincindy.netlify.app/assets/img/livescience-16.jpg" alt="Redesigned LiveScience website on laptops" /></div>
-            <div class="project-detail"><div class="project-meta"><b>02</b><span>EDUCATION · UX DESIGN &amp; RESEARCH</span></div><h3>LiveScience<br />Mind Mode</h3><p>Designing for STEM students with ADHD.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
+            <div class="project-detail"><div class="project-meta"><b>02</b><span>EDUCATION · UX DESIGN &amp; RESEARCH</span></div><h3>Educational Science<br />Website Optimisation</h3><p>Designing for STEM students with ADHD.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
           </a>
           <a class="project camp" href="camp.html">
             <div class="project-media"><img src="https://yongxincindy.netlify.app/assets/img/camp-01.jpg" alt="CAMP dashboard shown on a laptop" /></div>
-            <div class="project-detail"><div class="project-meta"><b>03</b><span>SBW AGENCY · AI TOOL</span></div><h3>CAMP—an AI Agent</h3><p>Test campaigns before people tune them out.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
+            <div class="project-detail"><div class="project-meta"><b>03</b><span>SBW AGENCY · AI TOOL</span></div><h3>Internal Enterprise<br />AI Agent Design</h3><p>Test campaigns before people tune them out.</p><b>View case study <i aria-hidden="true">↗</i></b></div>
           </a>
           <a class="project ocean" href="ocean.html">
             <div class="project-media"><img src="project-04-beyond-big-five.png" alt="Beyond the Big Five sustainable seafood website and mobile app" /></div>
@@ -205,6 +205,12 @@
             document.body.innerHTML = chineseMarkup;
             document.documentElement.lang = 'zh-CN';
             document.title = 'Yongxin Xiao — UX 设计师';
+            const chineseWiseTitle = document.querySelector('.project.wise h3');
+            if (chineseWiseTitle) chineseWiseTitle.textContent = '金融科技app产品设计';
+            const chineseLiveScienceTitle = document.querySelector('.project.livescience h3');
+            if (chineseLiveScienceTitle) chineseLiveScienceTitle.textContent = '教育科普网站调研&设计优化';
+            const chineseCampTitle = document.querySelector('.project.camp h3');
+            if (chineseCampTitle) chineseCampTitle.textContent = '企业内部AI Agent设计';
             bindInteractions();
             window.dispatchEvent(new Event('fluidhero:refresh'));
           }));
